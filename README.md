@@ -10,8 +10,9 @@ single-language (for example Georgian-only or English-only) or multilingual.
 | React Native, several apps, or unclear | Asks before auditing |
 
 **Scope:** crawling, status codes, redirects, canonical, hreflang, sitemap, robots,
-JSON-LD, rendering, AI search bot access, Core Web Vitals, Search Console and Semrush
-triage.
+links, images and `alt` text, video, favicon, the visible URL (site name and breadcrumb),
+JSON-LD, rendering, spam and safety signals, AI search bot access, Core Web Vitals,
+Search Console and Semrush triage.
 It audits first and edits only after approval. It does not promise rankings.
 
 ## Install
@@ -49,6 +50,9 @@ activates it ([Gemini CLI skills](https://github.com/google-gemini/gemini-cli/bl
 | Links | `Use seo-litmus to check my links and anchor text against Google's link guidance.` |
 | Structured data | `Use seo-litmus to check my JSON-LD against schema.org and recommend fixes.` |
 | Images | `Use seo-litmus to check my images against Google's image guidance and recommend fixes.` |
+| Alt text | `Use seo-litmus to check that my alt text is present, meaningful and fits each image.` |
+| Favicon | `Use seo-litmus to check my favicon against Google's favicon requirements.` |
+| Visible URL | `Use seo-litmus to check my site name and breadcrumb markup.` |
 | Video | `Use seo-litmus to check my videos against Google's video guidance.` |
 | Spam and safety | `Use seo-litmus to check my site for Google spam-policy risks and unsafe HTML.` |
 | AI bot access | `Use seo-litmus to check whether AI bots can reach and read my site.` |
@@ -72,6 +76,11 @@ What happens next:
 The skill ships a script (Node 18+) that tests a running site for SEO
 basics, links, favicon, images, videos, JSON-LD, spam and safety signals and AI-bot access, then writes a Markdown report: what failed, what was found,
 how to fix it and which official source says so.
+
+For `alt` text it flags missing text, file names or placeholders, unnamed image buttons
+and map areas, and lists repeated or empty `alt` for review. For the favicon it checks the
+declaration, access, shape, size and format. It also notes a home page without `WebSite`
+and an inner page without `BreadcrumbList` markup.
 
 Start a production build of your site, then run this from your project folder, so the
 script can detect the framework (or pass `--framework next|react`):
@@ -119,6 +128,7 @@ Exit code: 0 no failures, 1 failures, 2 wrong usage.
   texts only in English and Georgian. Context and paid or user links are the agent's job.
 - Images: the script checks up to 30 files per run. Whether `alt` text and pictures
   fit the page is the agent's judgement; CSS in stylesheets is not scanned.
+- Favicon: PPM and TIFF sizes are not measured, and `data:` icons are not checked.
 - Early version: check its advice against your own project.
 - React support was tested on small sample apps (client-rendered, pre-rendered and a
   hydration mismatch), not yet on a large production app or a React Router framework app.
